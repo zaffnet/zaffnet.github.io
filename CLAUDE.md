@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio and blog site for Zafarullah Mahmood, built with Jekyll and hosted on GitHub Pages at zafarmahmood.com.
+Personal portfolio and blog site for Zafarullah Mahmood, built with Jekyll and deployed to Cloudflare Pages by `.github/workflows/deploy.yml`, at zafarmahmood.com.
 
 ## Build & Serve
 
@@ -19,20 +19,11 @@ MAKEFLAGS="CXX=clang++" bundle install
 bundle exec jekyll serve --livereload
 ```
 
-The site builds to `_site/` (gitignored).
-
 ### Common installation issues
 
 - **`sass-embedded` or `google-protobuf` fails**: These ship platform-specific native binaries. Run `bundle lock --add-platform arm64-darwin` (Apple Silicon) or `x86_64-linux-gnu` (Linux), then `bundle install` again.
 - **`nokogiri` build fails**: Needs libxml2/libxslt. On macOS: `brew install libxml2 libxslt`. Usually the pre-built native gem works without this.
 - **`eventmachine` build fails (CXX=false)**: Ruby 3.4.8 via rbenv may be compiled with `CXX=false`, causing eventmachine's native extension to fail (`make: *** [binder.o] Error 1`). Fix: `MAKEFLAGS="CXX=clang++" bundle install`. The MAKEFLAGS prefix is only needed during `bundle install`; `bundle exec jekyll serve` works without it once gems are compiled.
-- **Wrong Ruby version**: If you see `Your Ruby version is X but your Gemfile specified ~> 3.4`, install Ruby 3.4 via `rbenv install 3.4.8` (or whichever patch). The `.ruby-version` file will auto-select it.
-- **Port 4000 in use**: Use `bundle exec jekyll serve --port 4001`.
-- **Sass deprecation warnings**: Already suppressed via `sass: quiet_deps: true` in `_config.yml`.
-
-## Architecture
-
-- **Includes**: `_includes/header.html` and `_includes/footer.html` exist but are legacy/unused — the default layout is self-contained
 
 ## Blog Post Conventions
 
@@ -50,7 +41,3 @@ permalink: slug-without-slashes
 ```
 
 Posts support Mermaid diagram blocks (` ```mermaid `) and MathJax notation. The writing style is conversational and uses humor.
-
-## CI/CD
-
-A GitHub Actions workflow (`.github/workflows/main.yml`) automatically merges `main` into all feature branches on every push to `main`. It uses git worktrees to handle branch names with slashes and skips branches with merge conflicts.
