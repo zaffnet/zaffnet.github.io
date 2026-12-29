@@ -21,7 +21,7 @@ bundle exec jekyll serve --livereload
 
 ### Common installation issues
 
-- **`sass-embedded` or `google-protobuf` fails**: These ship platform-specific native binaries. Run `bundle lock --add-platform arm64-darwin` (Apple Silicon) or `x86_64-linux-gnu` (Linux), then `bundle install` again.
+- **`sass-embedded` or `google-protobuf` fails**: These ship platform-specific native binaries. `Gemfile.lock` already covers macOS and common Linux platforms. If yours is missing from its `PLATFORMS` list, run `bundle lock --add-platform <platform>`, then `bundle install` again.
 - **`nokogiri` build fails**: Needs libxml2/libxslt. On macOS: `brew install libxml2 libxslt`. Usually the pre-built native gem works without this.
 - **`eventmachine` build fails (CXX=false)**: Ruby 3.4.8 via rbenv may be compiled with `CXX=false`, causing eventmachine's native extension to fail (`make: *** [binder.o] Error 1`). Fix: `MAKEFLAGS="CXX=clang++" bundle install`. The MAKEFLAGS prefix is only needed during `bundle install`; `bundle exec jekyll serve` works without it once gems are compiled.
 
