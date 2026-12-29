@@ -6,7 +6,8 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Ruby 3.4.8 has no prebuilt binary for ubuntu-26.04, which ubuntu-latest now uses.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
@@ -19,10 +20,8 @@ jobs:
 
       - run: bundle exec jekyll build
 
-      - uses: cloudflare/pages-action@v1
+      - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: zaffnet-github-io
-          directory: _site
-          branch: main
+          command: pages deploy _site --project-name=zaffnet-github-io --branch=main
