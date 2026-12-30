@@ -1,11 +1,7 @@
 ---
 layout: post
 title: "Using LangChain to Reduce LOC of a Chatbot"
-desc: "A look at how the LangChain framework can simplify chatbot development and reduce lines of code."
-keywords: "LangChain, Chatbot, Python, LLM"
 date:   2025-08-31 18:53:04.426237
-lastmod: 2025-08-31 18:53:04.426237
-comments: true
 permalink: langchain-loc
 ---
 
@@ -30,7 +26,6 @@ flowchart LR
     style l12 fill:#bfdbfe,stroke:#1d4ed8
 ```
 
-<!-- markdownlint-disable-next-line MD033 -->
 <span aria-hidden="true" style="font-size:14px;color:#475569;">29 lines of vanilla Python shrunk to 12 with LangChain</span>
 
 ### The "I wrote it myself" trap
