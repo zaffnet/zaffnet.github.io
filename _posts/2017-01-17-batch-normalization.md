@@ -1,21 +1,9 @@
 ---
 layout: post
 title: "Training Deep Neural Networks with Batch Normalization"
-desc: "Introduction to Batch Normalization along with lucid derivation and backpropagation through BatchNorm Layer"
-keywords: "Batch Normalization, Backpropogation, Internal Covariate Shift"
-og_image_url : '/assets/batchnorm/batchnorm.jpg'
 date:   2017-01-17 15:50:06 +0530
-lastmod: 2017-01-25 15:50:06 +0530
-comments: true
 permalink: batch-normalization
 ---
-
-<!-- markdownlint-disable MD022 MD033 MD051 -->
-<!-- Kramdown {: #id } heading IALs below define real anchors (verified in the
-     built HTML), but markdownlint doesn't parse Kramdown IAL syntax, so it
-     misreports missing blank lines after headings and broken link fragments.
-     figure/figcaption/img/strong tags are needed for the figure/figcaption
-     CSS in _sass/minima/_base.scss, which has no Markdown equivalent. -->
 
 Since its inception in 2015 by Ioffe and Szegedy, [Batch Normalization](https://arxiv.org/pdf/1502.03167v3.pdf) has gained popularity among Deep Learning practitioners as a technique to achieve faster convergence by reducing the *internal covariate shift* and to some extent regularizing the network. We discuss the salient features of the paper followed by calculation of derivatives for backpropagation through the Batch Normalization layer. Lastly, we explain an efficient implementation of backpropagation using Python and Numpy.
 

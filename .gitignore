@@ -1,26 +1,16 @@
-# Jekyll build
+# Build output
 _site/
 .jekyll-cache/
-.jekyll-metadata
-.sass-cache
-_drafts
 
-# Bundler
+# Dependencies
 .bundle/
 vendor/
-node_modules/
 
-# Jekyll ignore file (commit only if project-specific)
-.jekyllignore
+# Drafts
+_drafts/
 
-# Ruby version (rbenv)
-.ruby-version
-
-# Backup files
-*_bak
-*.bak
-
-# Dev tooling
+# Local tools
+.DS_Store
 .claude/
 .codex/
 .playwright-mcp/

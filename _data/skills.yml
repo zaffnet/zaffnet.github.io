@@ -1,0 +1,54 @@
+- group: Languages
+  skills:
+    - { name: Python, icon: python.svg }
+    - { name: SQL }
+    - { name: TypeScript, icon: typescript.svg }
+    - { name: C/C++, icon: cpp.svg }
+- group: AI coding tools
+  skills:
+    - { name: Claude Code, icon: claudecode.svg }
+    - { name: Codex }
+    - { name: Cursor, icon: cursor.svg }
+- group: Agents
+  skills:
+    - { name: LangGraph, icon: langgraph.svg }
+    - { name: LangChain, icon: langchain.svg }
+    - { name: LlamaIndex, icon: llamaindex.svg }
+    - { name: Claude Agent SDK, icon: claude.svg }
+    - { name: MCP, icon: modelcontextprotocol.svg }
+    - { name: RAG }
+    - { name: Multi-agent systems }
+    - { name: Prompt and context engineering }
+- group: Models & evaluation
+  skills:
+    - { name: OpenAI API }
+    - { name: Anthropic API, icon: anthropic.svg }
+    - { name: PyTorch, icon: pytorch.svg }
+    - { name: Hugging Face Transformers, icon: huggingface.png }
+    - { name: LLM judges }
+    - { name: Langfuse }
+    - { name: LangSmith }
+    - { name: MLflow, icon: mlflow.svg }
+- group: Backend & search
+  skills:
+    - { name: FastAPI, icon: fastapi.svg }
+    - { name: Pydantic, icon: pydantic.svg }
+    - { name: SQLModel }
+    - { name: SQLAlchemy, icon: sqlalchemy.svg }
+    - { name: asyncpg }
+    - { name: Alembic, icon: alembic.svg }
+    - { name: PostgreSQL (pgvector), icon: postgres.svg }
+    - { name: Hybrid search }
+    - { name: Redis, icon: redis.svg }
+- group: Cloud & CI/CD
+  skills:
+    - { name: Amazon ECS, icon: ecs.png }
+    - { name: AWS Lambda }
+    - { name: Amazon S3 }
+    - { name: DynamoDB }
+    - { name: Amazon SQS }
+    - { name: CloudFormation }
+    - { name: GCP Vertex AI, icon: vertex.svg }
+    - { name: Docker, icon: docker.svg }
+    - { name: Kubernetes, icon: kubernetes.svg }
+    - { name: GitHub Actions, icon: githubactions.svg }
