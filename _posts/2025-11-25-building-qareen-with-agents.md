@@ -44,14 +44,11 @@ The biggest shift wasn't technical. Rather, it was how I spent my time. Before a
 This sounds like a downgrade until one realizes: the development speed is wild. What used to be "set up an experiment, go get coffee, come back, realize I made a typo" became "propose five experiments, agents run all of them, pick the winner by lunch."
 
 ```python
-from qareen.sampler import rr_rank, normalize_scores
+from qareen import select_examples
 
-def rerank_candidates(text_scores, image_scores, alpha=0.6):
-    text = normalize_scores(text_scores)
-    image = normalize_scores(image_scores)
-    # Blend signals. Alpha was tuned through more experiments
-    # than I want to admit.
-    return rr_rank(text, image, weight=alpha)
+# Alpha weighs images against text. Lambda weighs relevance against variety.
+# Both were tuned through more experiments than I want to admit.
+rows = select_examples(query, corpus, k=5, alpha=0.5, mmr_lambda=0.8)
 ```
 
 ### Patterns that actually worked
