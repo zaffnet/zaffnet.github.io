@@ -363,7 +363,11 @@ footer p {
   text-decoration: none;
 }
 
-.skill-badge:hover {
+.skill-badge:not(:has(img)) {
+  padding-inline: 0.7rem;
+}
+
+a.skill-badge:hover {
   color: var(--ink);
   background: var(--accent-soft);
   border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
